@@ -5,12 +5,20 @@ import country_api
 def main():
     while True:
         code = input('Enter country code or press enter to quit ')
-        # TODO check code is 2 letters 
-        # TODO end the loop if user presses enter
-        found, name, error = country_api.get_country_name(code)
+        
+        # End the loop if user presses enter
+        if code == '':
+            break
+        
+        # Check code is 2 letters
+        if len(code) != 2 or not code.isalpha():
+            print('Please enter a valid 2-letter country code')
+            continue
+        
+        found, country, error = country_api.get_country_name(code)
         
         if found:
-            print(f'{code} is the country code for {name}')
+            print(f'{code} is the country code for {country["name"]}. Capital: {country["capital"]}')
         elif not found and not error:
             print('No country found for that code')
         else:
